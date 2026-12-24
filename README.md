@@ -1,22 +1,17 @@
 # Velora website
 
-Arabic home page, English version (`/en/`) and three interactive demos. Plain HTML, CSS and JavaScript, no dependencies.
+English at `/`, Arabic at `/ar/`. Pages: home, Egyptian Abayas project, three working demos. Plain HTML, CSS and JavaScript with no dependencies to install.
 
 ## Change something
-1. Edit the file:
-   - Text in both languages: `src/content.mjs`
-   - Phone, email, name, web address: `config.json`
-   - Colours and layout: `static/styles.css`
-   - Demos: `src/demos/`
-   - Images: `static/img/`
+1. Edit the source:
+   - Home and project text in both languages, and the Arabic WhatsApp messages: `src/content.mjs`
+   - Demo text in both languages: `src/demos/*.mjs`
+   - Phone, email and web address: `config.json`
+   - Look: `static/base.css` (shared), `static/home.css`, and one file per demo
 2. Build: `node src/build.mjs`
-3. Look at it: `node serve.mjs`, then open http://localhost:4180/
+3. Preview: `node serve.mjs`, then open http://localhost:4180/
 4. Publish: commit and push. GitHub Pages serves the `docs` folder.
 
-Do not edit `docs` by hand: each build replaces it.
+Do not edit `docs/` by hand; every build replaces it. Pictures in `static/img` are screenshots of the real pages in each language, so retake them if a demo's look changes.
 
-## Personal preview links
-`?shop=NAME&type=TYPE` opens the page with that name on the shop sign. Types: `food`, `clinic`, `salon`, `store`, `workshop`.
-
-## Fonts
-Rakkas and Alexandria, both under the SIL Open Font License.
+Fonts: Mona Sans (English) and IBM Plex Sans Arabic, both under the SIL Open Font License. 3D: three.js, MIT License.

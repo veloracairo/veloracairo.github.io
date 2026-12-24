@@ -1,0 +1,11 @@
+body{background:#fff;color:#1d211c}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(22rem,1fr);--g:#3f5240}
+.room{position:relative;background:#c9cdc2;min-height:min(calc(100vh - 4.2rem),58rem);overflow:hidden}.room canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.room canvas:active{cursor:grabbing}
+.dim{position:absolute;left:0;top:0;background:#1d211c;color:#fff;padding:.2rem .75rem;border-radius:99rem;font-size:.98rem;white-space:nowrap;pointer-events:none;line-height:1.6}
+#flat{position:absolute;inset:auto 2rem 2rem}
+.panel{padding:clamp(1.6rem,3.6vw,3.8rem) clamp(1.2rem,3.4vw,3.6rem)}.nm{color:var(--g);font-weight:600;font-size:1.2rem}h1{font-size:clamp(2.1rem,3.4vw,3.2rem);margin:.5rem 0 .6rem}.lede{color:#535b50;margin-bottom:1.8rem}
+.rg{display:grid;grid-template-columns:1fr auto;padding:.7rem 0}.rg label{font-weight:600}.rg output{}.rg input{grid-column:1/-1;width:100%;height:2.4rem;margin:0;accent-color:var(--g);cursor:pointer}
+fieldset{border:0;padding:0;margin:1rem 0 1.8rem}legend{font-weight:600;margin-bottom:.7rem;padding:0}#wd{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}#wd button{background:#fff;border:1.5px solid #c9cdc2;border-radius:.7rem;padding:.4rem .4rem .6rem;line-height:1.35}#wd button:hover{border-color:var(--g)}#wd [aria-pressed=true]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);font-weight:600}#wd i{display:block;height:3.4rem;border-radius:.4rem;margin-bottom:.5rem;background-size:cover;border:1px solid #0002}
+#go{width:100%;min-height:3.5rem;border:0;border-radius:.8rem;background:var(--g);color:#fff;font-weight:600}#go:hover{background:#2c3b2d}
+.ticket{margin-top:1.3rem;background:#eef0ea;border-radius:.8rem;padding:1.4rem 1.6rem}.ticket h2{font-size:1.15rem;font-weight:600;letter-spacing:0;font-stretch:100%;margin-bottom:.6rem}.ticket dl{margin-bottom:.9rem}.ticket div{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0}.ticket dt,.ticket p{color:#535b50}.ticket dd{font-weight:600;text-align:end}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.room{min-height:0;height:min(58vh,28rem)}}
