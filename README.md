@@ -11,7 +11,7 @@ English at `/`, Arabic at `/ar/`. Pages: home, Egyptian Abayas project, three wo
    - Look: `static/base.css` (shared), `static/home.css`, and one file per demo
 2. Build: `node src/build.mjs`
 3. Preview: `node serve.mjs`, then open http://localhost:4180/
-4. Publish: commit, then `git push origin HEAD:main`. GitHub Pages serves the `docs` folder at https://heis0scar.github.io/velora/ within a few minutes.
+4. Publish: commit, then `git push origin HEAD:main`. GitHub Pages serves the `docs` folder at https://veloracairo.github.io/ within a few minutes.
 
 Do not edit `docs/` by hand; every build replaces it. Pictures in `static/img` are screenshots of the real pages in each language, so retake them if a demo's look changes.
 
