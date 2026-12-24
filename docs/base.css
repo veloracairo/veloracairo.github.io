@@ -46,3 +46,6 @@ html{scroll-padding-top:4.5rem}
 .chip{position:fixed;left:0;top:0;z-index:25;pointer-events:none;width:5.6rem;height:5.6rem;margin:-2.8rem;border-radius:50%;background:var(--glow);color:var(--night);display:grid;place-items:center;font-weight:600;opacity:0;scale:.4;transition:opacity .2s,scale .3s cubic-bezier(.2,.8,.2,1)}.chip.show{opacity:1;scale:1}.has-chip .reel a{cursor:none}
 @media(prefers-reduced-motion:no-preference){.wait{opacity:0;transform:translateY(2.2rem)}.seen{transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1);transition-delay:var(--d,0s)}}
 @media(max-width:860px){.up{inset-inline-end:1rem;bottom:1rem}}
+/* Privacy page and links to it */
+.foot .logo{min-height:2.75rem}.foot>a:not(.logo):not(.up){padding:.6rem 0;text-underline-offset:.35em}
+.priv{max-width:calc(44rem + 2*var(--pad));margin:auto;padding:clamp(3rem,8vw,6.5rem) var(--pad)}.priv h1{font-size:clamp(2.6rem,6vw,4.5rem)}.priv .lead{font-size:1.3rem;margin:1.2rem 0 1rem}.priv section{margin-top:2.6rem}.priv h2{font-size:1.45rem;margin-bottom:.6rem}.priv section p,.upd{color:var(--soft)}.priv .mail{display:inline-block;padding:.9rem 0;font-weight:600;text-underline-offset:.35em}.upd{margin-top:1.4rem}
