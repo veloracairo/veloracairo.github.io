@@ -1,0 +1,5 @@
+// Local preview: node serve.mjs, then open http://localhost:4180/
+import http from 'node:http';import{readFile}from'node:fs/promises';import{extname}from'node:path';
+const base=new URL(JSON.parse(await readFile(new URL('config.json',import.meta.url))).url).pathname.replace(/\/$/,'');
+const T={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.xml':'application/xml'};
+http.createServer(async(q,s)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')return s.writeHead(302,{location:base+'/'}).end();if(base&&p.startsWith(base+'/'))p=p.slice(base.length);if(p.endsWith('/'))p+='index.html';if(p.includes('..'))return s.writeHead(400).end();try{const b=await readFile(new URL('docs'+p,import.meta.url));s.writeHead(200,{'content-type':(T[extname(p)]||'text/plain')+';charset=utf-8'});s.end(b)}catch{s.writeHead(404,{'content-type':'text/html'});s.end(await readFile(new URL('docs/404.html',import.meta.url)))}}).listen(4180,'127.0.0.1');

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عيادة أسنان بتحجز لوحدها | نموذج تجريبي من {{NAME}}</title><meta name="description" content="نموذج تطبيق حجز: المريض يختار السنة والميعاد، والعيادة تشوف الحجز في جدول اليوم."><link rel="canonical" href="{{URL}}/demos/clinic/"><meta property="og:title" content="عيادة أسنان بتحجز لوحدها (نموذج تجريبي)"><meta property="og:description" content="نموذج تطبيق حجز: المريض يختار السنة والميعاد، والعيادة تشوف الحجز في جدول اليوم."><meta property="og:image" content="{{URL}}/img/clinic.webp"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../fonts.css"><link rel="stylesheet" href="../../demo.css">
+<style>
+body{background:#e3f4f1;color:#06332f}
+.app{max-width:80rem;margin:auto;padding:clamp(1.2rem,3vw,2.5rem) clamp(1rem,4vw,3rem)}
+.hd{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}.hd b{font:400 1.7rem/1.2 Rakkas;color:#0a6e63}
+.tabs{display:flex;background:#fff;border-radius:99px;padding:.3rem}.tabs button{border:0;background:none;border-radius:99px;padding:.55rem 1.3rem;font-weight:600}.tabs [aria-pressed=true]{background:#0a6e63;color:#fff}
+#pat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);margin-top:1.6rem;align-items:center}
+h1{font-size:clamp(2.3rem,4.8vw,4.1rem);margin-bottom:.5rem}
+.mouth{width:100%;max-width:34rem;margin:auto;display:block;touch-action:manipulation}.tooth{fill:#fff;stroke:#9ed0c7;stroke-width:2.500;cursor:pointer;transition:fill .15s}.tooth:hover{fill:#c9ece5}.tooth[aria-pressed=true]{fill:#ff7a59;stroke:#b53d1e}.tooth:focus-visible{stroke:#06332f;stroke-width:5;outline:none;box-shadow:none}
+fieldset{border:0;padding:0;margin:0 0 1.3rem}legend,label{font-weight:700;padding:0;margin-bottom:.5rem;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:.5rem}.ch button{border:2px solid #8cc6bc;background:#fff;border-radius:.7rem;padding:.55rem 1rem;min-height:2.9rem}.ch [aria-pressed=true]{background:#0a6e63;border-color:#0a6e63;color:#fff}.ch button:disabled{opacity:.6;text-decoration:line-through;cursor:not-allowed;background:none}
+input{width:100%;border:2px solid #0a6e63;border-radius:.7rem;padding:.7rem 1rem;background:#fff}
+.go{background:#ff7a59;color:#2b0a00;border:0;border-radius:.7rem;padding:.85rem 1.8rem;font-weight:800;margin-top:1.2rem;width:100%}
+#say{margin-top:.8rem;font-weight:600}
+#doc{margin-top:1.8rem}#doc h2{font-size:clamp(2rem,4vw,3.2rem)}
+.row{display:grid;grid-template-columns:7.5rem 1fr 1fr auto;gap:1rem;background:#fff;padding:1rem 1.3rem;border-radius:.7rem;margin-top:.6rem;align-items:center}.row.new{background:#ffe3da;outline:3px solid #ff7a59}.row b{font-variant-numeric:tabular-nums}.row button{border:2px solid #0a6e63;background:none;border-radius:.5rem;padding:.4rem .9rem;font-weight:600}.row.done{opacity:.7}
+@media(max-width:760px){#pat{grid-template-columns:1fr}.mouth{max-width:22rem}.row{grid-template-columns:1fr auto}.tabs{width:100%}.tabs button{flex:1;padding:.55rem .5rem}}
+</style></head><body><header class="bar"><p>نموذج تجريبي من {{NAME}}. النشاط ده مش حقيقي.</p><a href="../../#work">ارجع للموقع</a><a class="want" href="{{WANT}}" target="_blank" rel="noopener">عايز زيه</a></header>
+<main class="app"><div class="hd"><b>عيادة الابتسامة التجريبية</b><div class="tabs"><button id="tp" aria-pressed="true">شاشة المريض</button><button id="td" aria-pressed="false">شاشة العيادة</button></div></div>
+<div id="pat"><div><h1>دوس على السنة اللي مضايقاك</h1><p id="which">أو سيبها وكمّل لو جاي كشف.</p><svg class="mouth" viewBox="0 0 400 400" role="group" aria-label="رسم الأسنان"></svg></div>
+<form id="f"><fieldset><legend>محتاج إيه؟</legend><div class="ch" id="why"></div></fieldset><fieldset><legend>أنهي يوم؟</legend><div class="ch" id="days"></div></fieldset><fieldset><legend>الساعة كام؟</legend><div class="ch" id="times"></div></fieldset><label for="n">اسمك (أي اسم للتجربة)</label><input id="n" maxlength="30" autocomplete="off"><button class="go">احجز الميعاد</button><p id="say" role="status"></p></form></div>
+<div id="doc" hidden><h2 id="dh"></h2><p>ده اللي الدكتور والاستقبال بيشوفوه. الأسماء كلها للتجربة.</p><div id="rows"></div></div></main>
+<script>
+const $=i=>document.getElementById(i),fmt=(d,o)=>d.toLocaleDateString('ar-EG',o),days=[];for(let i=1;days.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!==5)days.push(d)}
+const slots=['٤:٠٠ م','٤:٣٠ م','٥:٠٠ م','٥:٣٠ م','٦:٠٠ م','٧:٣٠ م'],taken=[[1,4],[0,3],[2],[0,1,5],[3]],who=[['مريض تجريبي ١','حشو'],['مريض تجريبي ٢','تنضيف'],['مريض تجريبي ٣','كشف']];
+const names=['قاطعة أمامية','قاطعة جانبية','ناب','ضاحك أول','ضاحك تاني','ضرس أول','ضرس تاني','ضرس عقل'];
+let S={tooth:null,why:'كشف',day:0,time:null},booked=[];
+const svg=document.querySelector('.mouth');svg.innerHTML='<ellipse cx="200" cy="200" rx="112" ry="142" fill="#ffc9bb"/>';
+for(let a=0;a<2;a++)for(let i=0;i<16;i++){const k=i<8?7-i:i-8,side=i<8?'يمين':'شمال',t=(a?Math.PI:0)+Math.PI*(1.035+(i+.5)/16*.93),x=200+150*Math.cos(t),y=200+176*Math.sin(t),w=[27,24,25,28,29,35,34,31][k],h=[34,32,35,31,31,34,33,29][k],r=Math.atan2(y-200,x-200)*180/Math.PI+90;
+const g=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const[p,v]of Object.entries({x:x-w/2,y:y-h/2,width:w,height:h,rx:10,transform:`rotate(${r} ${x} ${y})`,class:'tooth',role:'button',tabindex:0,'aria-pressed':false,'aria-label':`${names[k]} ${a?'تحت':'فوق'} ${a?(side==='يمين'?'شمال':'يمين'):side}`}))g.setAttribute(p,v);
+g.onclick=()=>{const on=g.getAttribute('aria-pressed')==='true';svg.querySelectorAll('.tooth').forEach(q=>q.setAttribute('aria-pressed',false));g.setAttribute('aria-pressed',!on);S.tooth=on?null:g.getAttribute('aria-label');$('which').textContent=S.tooth?'اخترت: '+S.tooth:'أو سيبها وكمّل لو جاي كشف.';if(!on&&S.why==='كشف')S.why='وجع';draw()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};svg.append(g)}
+const chips=(id,arr,sel,pick,off=()=>0)=>$(id).replaceChildren(...arr.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!!off(i);b.setAttribute('aria-pressed',sel(t,i));b.onclick=()=>{pick(t,i);draw();$(id).children[i].focus()};return b}));
+const full=(d,i)=>taken[d].includes(i)||booked.some(b=>b.day===d&&b.time===i);
+function draw(){chips('why',['كشف','وجع','تنضيف','حشو','تقويم'],t=>t===S.why,t=>S.why=t);chips('days',days.map(d=>fmt(d,{weekday:'long',day:'numeric'})),(t,i)=>i===S.day,(t,i)=>{S.day=i;S.time=null});chips('times',slots,(t,i)=>i===S.time,(t,i)=>S.time=i,i=>full(S.day,i))}
+$('f').onsubmit=e=>{e.preventDefault();const n=$('n').value.trim();if(S.time===null)return say.textContent='اختار الساعة الأول.';if(!n){say.textContent='اكتب اسم عشان نحجز.';return $('n').focus()}
+booked.push({...S,n});say.textContent='اتحجز. دوس على «شاشة العيادة» وشوف الحجز وصل إزاي.';S.time=null;draw();rows()};
+function rows(){const d=booked.length?booked.at(-1).day:0,all=[...taken[d].map((t,i)=>({time:t,n:who[i][0],why:who[i][1]})),...booked.filter(b=>b.day===d).map(b=>({...b,mine:1}))].sort((a,b)=>a.time-b.time);$('dh').textContent='مواعيد '+fmt(days[d],{weekday:'long',day:'numeric',month:'long'});
+$('rows').replaceChildren(...all.map(b=>{const r=document.createElement('div');r.className='row'+(b.mine?' new':'');for(const[t,x]of[['b',slots[b.time]],['span',b.n],['span',b.why+(b.tooth?': '+b.tooth:'')],['button','المريض وصل']])r.append(Object.assign(document.createElement(t),{textContent:x}));r.lastChild.onclick=e=>{r.classList.toggle('done');e.target.textContent=r.classList.contains('done')?'وصل ✓':'المريض وصل'};return r}))}
+const tab=p=>{$('pat').hidden=!p;$('doc').hidden=p;$('tp').setAttribute('aria-pressed',p);$('td').setAttribute('aria-pressed',!p)};$('tp').onclick=()=>tab(true);$('td').onclick=()=>tab(false);const say=$('say');draw();rows();
+</script></body></html>
