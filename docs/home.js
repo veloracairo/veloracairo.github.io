@@ -3,7 +3,7 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, rtl = document.dir === 'rtl', c = window.carry && window.carry.state;
 
   // ---- the seam: one object, two views ----
-  const hero = $('.hero'), rng = $('#seam'), biz = $('.biz'), tagBox = $('.tags'), seamEl = $('.seam'), beam = $('.beam'), btns = $$('.seg3 button'), scenes = btns.map(b => b.dataset.s);
+  const hero = $('.hero'), rng = $('#seam'), biz = $('.biz'), tagBox = $('.tags'), seamEl = $('.seam'), beam = $('.beam'), btns = $$('.seg3 button[data-s]'), scenes = btns.map(b => b.dataset.s);
   const rest = innerWidth < 1000 ? 43 : 50; let hp = 0, at = rest, goal = rest, v = 0, raf = 0, scene = scenes[0], drag = null, touched = !!c, swapping = 0;
   // Written straight to the four moving elements, so nothing else on the page is recalculated while dragging.
   let W = 0, H = 0, lean = 0, hy = 0, gl = null;
@@ -22,11 +22,21 @@
   rng.addEventListener('input', () => { touched = true; to(+rng.value); });
   // Changing the example: the edge sweeps across, the picture changes behind it, and it comes back.
   const show = k => { scene = k; $$('.sc,.tg,.th').forEach(s => s.classList.toggle('on', s.dataset.s === k)); if (gl) gl.show(k); paint(); };
-  const pick = k => { const b = btns.find(x => x.dataset.s === k), n = ++swapping; btns.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dm').href = b.dataset.href;
+  const strip = $('#strip'), centre = (b, now) => { const s = strip.getBoundingClientRect(), r = b.getBoundingClientRect(); strip.scrollBy({ left: r.left + r.width / 2 - s.left - s.width / 2, behavior: now || calm ? 'instant' : 'smooth' }); };
+  const pick = k => { const b = btns.find(x => x.dataset.s === k), n = ++swapping; btns.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dm').href = b.dataset.href; centre(b);
     if (calm) return show(k); const back = lim(goal > 100 ? rest : goal); to(135); setTimeout(() => { if (n !== swapping) return; show(k); at = -35; v = 0; to(back < 12 || back > 88 ? rest : back); }, 360); };
   btns.forEach(b => b.onclick = () => { touched = true; if (b.dataset.s !== scene) pick(b.dataset.s); });
+  // The businesses take turns. A touch holds the one on screen for longer; the pause button stops it.
+  const auto = $('#auto'), STAY = 6500; let play = !calm, left = STAY, tick = 0;
+  const face = () => { auto.setAttribute('aria-label', play ? auto.dataset.hold : auto.dataset.play); auto.classList.toggle('off', !play); btns.forEach(b => b.style.setProperty('--k', play && b.dataset.s === scene ? Math.max(0, Math.min(1, 1 - left / STAY)).toFixed(3) : 0)); };
+  const turn = () => { const t = performance.now(), dt = Math.min(400, t - tick); tick = t; if (!play || document.hidden || drag || hp > .04 || scrollY > H * .5 || $('.ctl :focus-visible')) return;
+    left -= dt; if (left <= 0) { left = STAY; pick(scenes[(scenes.indexOf(scene) + 1) % scenes.length]); } face(); };
+  const wait = () => { left = STAY * 2; };
+  hero.addEventListener('pointerdown', wait); rng.addEventListener('input', wait);
+  auto.onclick = () => { play = !play; left = STAY; face(); };
+  if (!calm) { auto.hidden = false; tick = performance.now(); face(); setInterval(turn, 200); }
   new ResizeObserver(measure).observe(hero); measure();
-  if (c) { if (c.scene !== scene) { show(c.scene); btns.forEach(x => x.setAttribute('aria-pressed', x.dataset.s === c.scene)); $('#dm').href = btns.find(x => x.dataset.s === c.scene).dataset.href; } to(c.at, true); }
+  if (c) { if (c.scene !== scene) { show(c.scene); btns.forEach(x => x.setAttribute('aria-pressed', x.dataset.s === c.scene)); $('#dm').href = btns.find(x => x.dataset.s === c.scene).dataset.href; centre(btns.find(x => x.dataset.s === c.scene), true); } to(c.at, true); }
   else if (!calm) setTimeout(() => { if (!touched) { to(64); setTimeout(() => touched || to(rest), 620); } }, 1500); // shows once that the edge moves
 
   // ---- live 3D and scroll motion, loaded after the page is usable ----
@@ -34,7 +44,7 @@
     const begin = () => later(async () => {
       import(at3('scroll')).then(m => m.scroll(p => { hp = p; if (gl) gl.progress(p); tilt(); })).catch(() => document.documentElement.classList.remove('motion'));
       if (navigator.connection && navigator.connection.saveData) return;
-      try { const m = await import(at3('scene')), tags = {}; $$('.tg').forEach(t => tags[t.dataset.s] = [...t.children]); const g = await m.start({ hero, canvas: $('.gl'), obj: $('.cust .obj'), tags, root: document.body.dataset.root, lite: innerWidth < 700 }); gl = g; paint(); g.progress(hp); await g.show(scene); } catch (e) { console.warn('3D off, pictures stay:', e); } });
+      try { const m = await import(at3('scene')), tags = {}; $$('.tg').forEach(t => tags[t.dataset.s] = [...t.children]); const g = await m.start({ hero, canvas: $('.gl'), obj: $('.cust .obj'), tags, root: document.body.dataset.root, lite: innerWidth < 700 }); gl = g; paint(); g.progress(hp); await g.show(scene); setTimeout(() => scenes.forEach((k, i) => setTimeout(() => g.prep(k), i * 1300)), 900); } catch (e) { console.warn('3D off, pictures stay:', e); } });
     document.readyState === 'complete' ? begin() : addEventListener('load', begin); }
 
   // ---- blades: the one being looked at opens wider ----
