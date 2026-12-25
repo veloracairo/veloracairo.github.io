@@ -9,7 +9,7 @@
   let W = 0, H = 0, lean = 0, hy = 0, gl = null;
   const paint = () => { const x = at / 100 * W, a = x - lean / 2, b = x + lean / 2, q = rtl ? `polygon(${W - a}px 0,-30% 0,-30% 100%,${W - b}px 100%)` : `polygon(${a}px 0,130% 0,130% 100%,${b}px 100%)`;
     biz.style.clipPath = tagBox.style.clipPath = q; const sx = x + lean * (hy / H - .5), px = rtl ? W - sx : sx; seamEl.style.transform = rng.style.transform = `translate(${px}px,${hy}px)`; beam.style.transform = `translateX(${rtl ? W - x : x}px) skewX(${(rtl ? -1 : 1) * Math.atan(lean / H)}rad)`; if (gl) gl.seam({ x, lean, rtl }); tilt(); };
-  const tilt = () => { if (scene !== 'day' || calm) return; const ry = (at - 50) * (rtl ? .35 : -.35) + hp * 16; $$('.day').forEach(d => d.style.transform = `perspective(900px) rotateX(${6 + hp * 16}deg) rotateY(${ry}deg)`); if (hp !== tilt.p) { tilt.p = hp; $$('.day li').forEach(l => l.style.transform = `translateZ(${10 + hp * (l.classList.contains('mine') ? 90 : 26)}px)`); } };
+  const tilt = () => { if (scene !== 'day' || calm) return; const ry = (at - 50) * (rtl ? .35 : -.35) + hp * 16; $$('.day').forEach(d => d.style.transform = `perspective(900px) rotateX(${6 + hp * 16}deg) rotateY(${ry}deg)`); if (hp !== tilt.p) { tilt.p = hp; $$('.day .mine').forEach(l => l.style.transform = `scale(${1 + hp * .07})`); } };
   const measure = () => { W = hero.clientWidth; H = hero.clientHeight; const cs = getComputedStyle(hero); lean = Math.max(110, Math.min(240, innerHeight * .24)); hy = H - $('.ctl').offsetHeight - (W < 1000 ? 26 : 96); hero.classList.add('js'); paint(); };
   const say = () => { rng.value = goal; rng.setAttribute('aria-valuetext', `${Math.round(goal)}%`); };
   // A light spring, so the edge can be caught and redirected at any moment.
