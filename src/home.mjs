@@ -1,4 +1,5 @@
 // Home page: text in both languages, then the markup. The picker's WhatsApp lines are always Arabic.
+import {reviews} from './reviews.mjs';
 export const text={
 en:{
  title:['The website your customers see.','The app your business runs on.'],sub:'Velora builds both for businesses in Cairo.',
@@ -51,6 +52,7 @@ export function home(t,x){ // t: shared text, x: helpers from build.mjs
 <div class="fd"><label for="biz">${t.f.biz}</label><input id="biz" name="biz" maxlength="60" autocomplete="organization" enterkeyhint="next" required aria-describedby="err"><p class="err" id="err" role="alert" hidden>${t.f.err}</p></div><div class="fd"><label for="more">${t.f.more}</label><textarea id="more" name="more" rows="3" maxlength="600"></textarea></div><button class="btn">${waIcon}${t.f.btn}</button><p class="keep">${t.pv.form} <a href="privacy/">${t.pv.link}</a></p><p id="sent" role="status" hidden>${t.f.sent} <a target="_blank" rel="noopener" href="#">${t.f.again}</a></p></form></div>
 <a class="jump" id="jump" href="#form" hidden><b></b><span>${h.see}</span>${ic.down}</a></section>
 <section class="steps" id="process"><h2>${h.stepsH}</h2><ol><li class="lit" aria-hidden="true"><i></i></li>${t.proc.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></section>
+${reviews(t,x)}
 <section class="faq"><h2>${t.faqH}</h2><div>${t.faq.map(([a,b])=>`<details><summary>${a}${ic.down}</summary><p>${b}</p></details>`).join('')}</div></section>
 <section class="end" id="contact"><div class="e1"><h2>${h.endH}</h2><p>${h.endP}</p><a class="num" href="${waUrl(wa.main)}" target="_blank" rel="noopener">${waIcon}<bdi dir="ltr">${c.phoneShow}</bdi>${ext(t)}</a><a class="mail" href="mailto:${c.email}">${c.email}</a></div><div class="e2" id="install"><div class="vbox" aria-hidden="true"><div class="vglow">${[0,1,2,3,4,5,6].map(i=>`<svg viewBox="0 0 40 32" style="--z:${i}"><path d="M0 0h11l9 32H9z"/><path d="M29 0h11l-9 32H20z"/></svg>`).join('')}</div></div><h2>${h.instH}</h2><p>${h.instP}</p><button type="button" class="btn" data-install>${ic.add}${h.inst}</button><p class="have">${h.instDone}</p></div></section></main>`}
 export const homeData=(t,wa,c)=>({wa:wa.form,phone:c.phone,needs:waNeeds,fix:waFix});
