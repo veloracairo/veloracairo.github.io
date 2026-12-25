@@ -84,3 +84,4 @@ export function dryer(k) {
   return { a, b, tall: 1.12, fit: 1.0, turn: -.42, foot: .52, step(e, t) { const lift = .16; A.position.y = B.position.y = lift; P.forEach(q => put(q.p, q.x + q.out * e * 1.05, 0, 0)); hd.a.position.y = hd.b.position.y = -e * .1; fan.a.rotation.x = fan.b.rotation.x = t * 5; coilHot.opacity = .55 + .3 * Math.sin(t * 2.4); const x0 = .375 + e * .2; air.forEach(q => { const u = (t * .55 + q.p) % 1; q.s.position.set(x0 + u * .3, q.y * (1 + u), q.z * (1 + u * .5)); q.m.opacity = Math.sin(u * Math.PI) * .55 * (1 - e); });
       const c = Math.cos(.2), s = Math.sin(.2), T = (x, y, z = 0) => [x * c - y * s, x * s + y * c + lift, z]; return [T(.3 + e * .2, .1), T(-.03, .175), T(-.22 - e * .24, .185), T(-.05, -.34 - e * .1, .05)]; } };
 }
+export { V, clamp, std, gloss, pair, put, wire, boxWire };

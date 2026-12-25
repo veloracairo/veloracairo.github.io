@@ -5,6 +5,7 @@ import * as X from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { car, bouquet, dryer } from './things.mjs';
+import { shirt, abaya, shoe, pharma, watch } from './wear.mjs';
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 const WARM = '#ffb783', ICE = '#a9ecf5';
 
@@ -83,7 +84,7 @@ export async function start({ hero, canvas, obj, tags, root, lite, calm }) {
       return [[.34, -.575 - e * .1, .08], [.57 + e * .13, .0, .08], [0, .385, .08 + e * .1], [0, .2, .08 + e * .1]]; } };
   }
 
-  const kit = { core, near, far, hot, fill, fillHot, glow, edge, ring }, made = {}, make = { cup, shelf, car: () => car(kit), bloom: () => bouquet(kit), hair: () => dryer(kit) }, floorA = new X.Mesh(new X.PlaneGeometry(1, 1), pool('#5a2306cc')), floorB = new X.Mesh(new X.PlaneGeometry(1, 1), pool('#38b7cbaa', true)); A.add(floorA); B.add(floorB); floorB.renderOrder = -1;
+  const kit = { core, near, far, hot, fill, fillHot, glow, edge, ring }, made = {}, make = { cup, shelf, car: () => car(kit), bloom: () => bouquet(kit), hair: () => dryer(kit), shirt: () => shirt(kit), abaya: () => abaya(kit), shoe: () => shoe(kit), pharma: () => pharma(kit), watch: () => watch(kit) }, floorA = new X.Mesh(new X.PlaneGeometry(1, 1), pool('#5a2306cc')), floorB = new X.Mesh(new X.PlaneGeometry(1, 1), pool('#38b7cbaa', true)); A.add(floorA); B.add(floorB); floorB.renderOrder = -1;
   let cur = null, name = '', W = 0, Hh = 0, box = null, dist = 1, dpr = Math.min(devicePixelRatio || 1, lite ? 1.6 : 2), seam = { x: 0, lean: 0, rtl: false }, prog = 0, live = false, seen = true, born = 0, yaw = -1.2, vy = 0, px = 0, py = 0, tx = 0, ty = 0, slow = 0, frames = 0, last = 0, raf = 0, dead = false, on = null;
   const size = () => { const r = hero.getBoundingClientRect(), o = obj.getBoundingClientRect(); W = r.width; Hh = r.height; ren.setPixelRatio(dpr); ren.setSize(W, Hh, false); dist = Hh / 2 / Math.tan(Math.PI / 15); cam.fov = 24; cam.aspect = W / Hh; cam.position.set(0, 0, dist); cam.near = dist * .2; cam.far = dist * 3; cam.updateProjectionMatrix(); box = { x: o.left - r.left + o.width / 2 - W / 2 + (W < 700 ? W * .05 * (document.dir === 'rtl' ? -1 : 1) : 0), y: Hh / 2 - (o.top - r.top + o.height / 2), h: o.height, w: o.width }; };
   const pl = new X.Plane(), nl = new X.Plane(), v1 = new X.Vector3(), v2 = new X.Vector3(), v3 = new X.Vector3();
@@ -91,12 +92,14 @@ export async function start({ hero, canvas, obj, tags, root, lite, calm }) {
   const draw = ms => { raf = 0; if (!cur || !seen || document.hidden) return; if (!calm) raf = requestAnimationFrame(draw);
     const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; if (!born) born = ms; const t = calm ? 3 : (ms - born) / 1000;
     if (frames++ > 20 && frames < 200) { slow += dt > .03 ? 1 : 0; if (slow > 40 && dpr > 1) { dpr = 1; size(); slow = 0; } }
-    tx += (px - tx) * .06; ty += (py - ty) * .06; const e = prog * prog * (3 - 2 * prog), aim = Math.sin(t * .55) * .24 + tx * .45 + (seam.x / W - .5) * (seam.rtl ? .8 : -.8) + e * (cur.turn ? .7 : 1.15) * (seam.rtl ? -1 : 1) + (cur.turn ? (seam.rtl ? Math.PI - cur.turn : cur.turn) : 0);
+    tx += (px - tx) * .06; ty += (py - ty) * .06; const e = prog * prog * (3 - 2 * prog), aim = Math.sin(t * .55) * (cur.face || name === 'shoe' ? .16 : .24) + tx * .45 + (seam.x / W - .5) * (cur.face || name === 'shoe' ? .3 : .8) * (seam.rtl ? 1 : -1) + e * (cur.spin ?? (cur.face ? .2 : cur.turn ? .7 : 1.15)) * (seam.rtl ? -1 : 1) + (cur.turn ? (seam.rtl ? Math.PI - cur.turn : cur.turn) : (cur.face || 0) * (seam.rtl ? -1 : 1));
     vy = (vy + (aim - yaw) * .035) * .82; yaw = calm ? aim : yaw + vy; const full = Math.min(box.h / cur.tall, box.w * (cur.fit || (name === 'cup' ? 1.32 : .93))), s = full * mix(1, name === 'cup' ? .84 : .82, e) * mix(.86, 1, 1 - Math.pow(1 - clamp(t / .9, 0, 1), 4)), pitch = mix(.13, .27, e) + ty * .12;
     for (const g of [cur.a, cur.b]) { g.position.set(box.x, box.y, 0); g.scale.setScalar(s); g.rotation.set(pitch, yaw, 0); }
     const pts = cur.step(e, t, on), foot = box.y - s * (cur.foot || .52) * Math.cos(pitch) - s * e * .1; floorA.position.set(box.x, foot, -s * .3); floorA.scale.set(s * 1.25, s * .2, 1); floorB.position.set(box.x, foot, -s * .3); floorB.scale.set(s * 1.5, s * .3, 1);
     cut(); ren.setScissorTest(false); ren.clear(); ren.clippingPlanes = [pl]; ren.render(A, cam); ren.clearDepth(); ren.clippingPlanes = [nl]; ren.render(B, cam);
-    const T = tags[name] || []; cur.b.updateMatrixWorld(); pts.forEach((p, i) => { const el = T[i]; if (!el) return; const flat = name === 'cup'; v1.set(flat ? 0 : p[0], p[1], p[2]).applyMatrix4(cur.b.matrixWorld); if (flat) v1.x += (seam.rtl ? -1 : 1) * p[0] * s; v1.project(cam); const X0 = (v1.x + 1) / 2 * W, Y0 = (1 - v1.y) / 2 * Hh; el.style.transform = `translate(${X0.toFixed(1)}px,${Y0.toFixed(1)}px) translate(${flat ? (seam.rtl ? '0' : '-100%') : '-50%'},-50%)`; });
+    const T = tags[name] || []; cur.b.updateMatrixWorld(); pts.forEach((p, i) => { const el = T[i]; if (!el) return; const flat = name === 'cup'; v1.set(flat ? 0 : p[0], p[1], p[2]).applyMatrix4(cur.b.matrixWorld); if (flat) v1.x += (seam.rtl ? -1 : 1) * p[0] * s; v1.project(cam); let X0 = (v1.x + 1) / 2 * W; const Y0 = (1 - v1.y) / 2 * Hh;
+      // A label the seam would cut steps clear of it, or fades out when most of it is on the customer's side.
+      if (!flat) { const half = (el._w ||= el.offsetWidth) / 2 + 6, k = seam.rtl ? -1 : 1, line = (seam.rtl ? W - seam.x : seam.x) + k * seam.lean * (Y0 / Hh - .5), gap = (X0 - line) * k; el.style.opacity = gap < -half * .45 ? 0 : 1; if (gap < half) X0 = line + k * half; } el.style.transform = `translate(${X0.toFixed(1)}px,${Y0.toFixed(1)}px) translate(${flat ? (seam.rtl ? '0' : '-100%') : '-50%'},-50%)`; });
     if (!live && !ren.getContext().isContextLost()) { live = true; hero.classList.add('live'); }
   };
   const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
@@ -104,7 +107,7 @@ export async function start({ hero, canvas, obj, tags, root, lite, calm }) {
   canvas.addEventListener('webglcontextlost', e => { dead = true; hero.classList.remove('live'); cur = null; });
   if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) hero.addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
   size();
-  const api = { prep(k) { if (make[k] && !dead) made[k] ??= Promise.resolve(make[k]()); }, yaw: () => yaw, seam(s) { seam = s; if (calm) go(); }, progress(p) { prog = p; if (calm) go(); }, light(s) { on = s; if (calm) go(); },
+  const api = { prep(k) { if (make[k] && !dead) made[k] ??= Promise.resolve(make[k]()); }, yaw: () => yaw, seam(s) { seam = s; if (calm) go(); }, progress(p) { prog = p; if (calm) go(); }, light(s) { on = s; if (calm) go(); }, dress(c) { if (cur && cur.set) cur.set(c); if (calm) go(); },
     // A new bouquet for the flower demo: same place, same turn, old shapes freed.
     flowers(count, paper) { const old = cur; made.bloom = Promise.resolve(cur = bouquet(kit, count, paper)); if (old) { A.remove(old.a); B.remove(old.b); for (const g of [old.a, old.b]) g.traverse(o => o.geometry && o.geometry.dispose()); } name = 'bloom'; A.add(cur.a); B.add(cur.b); if (!old) born = performance.now() - 900; go(); },
      async show(k) { if (dead) return; name = k; if (cur) { A.remove(cur.a); B.remove(cur.b); cur = null; } if (!make[k]) { hero.classList.remove('live'); live = false; ren.clear(); return; } made[k] ??= Promise.resolve(make[k]()); const m = await made[k]; if (dead || name !== k) return; cur = m; A.add(cur.a); B.add(cur.b); born = performance.now() - 900; go(); } };
