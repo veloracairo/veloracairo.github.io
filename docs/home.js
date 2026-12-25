@@ -1,42 +1,61 @@
 (() => {
-  const { s, wa, phone } = JSON.parse(document.getElementById('data').textContent), $ = q => document.querySelector(q);
-  const rows = [...document.querySelectorAll('#rows li')], slots = [...document.querySelectorAll('.slots button')], stage = $('.stage'), go = $('#go');
-  let pick = null, touched = false;
-  const choose = i => { pick = i; go.textContent = s.confirm; slots.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i)); };
-  const clear = () => rows.forEach((r, i) => { if (!s.rows[i][1]) { r.className = 'free'; r.children[1].textContent = s.free; r.children[2].textContent = r.children[3].textContent = ''; } });
-  const book = speak => {
-    if (pick === null) { go.textContent = s.choose; return; }
-    clear(); stage.classList.add('anim');
-    const r = rows[pick]; r.className = 'new'; r.children[1].textContent = s.newp; r.children[2].textContent = s.svc; r.children[3].textContent = s.st;
-    $('#at').textContent = `${s.at} ${s.rows[pick][0]}`; $('.pickv').hidden = true; $('.donev').hidden = false;
-    if (speak) { $('#live').textContent = `${s.done}. ${s.at} ${s.rows[pick][0]}.`; $('#again').focus(); }
-  };
-  slots.forEach(b => b.onclick = () => { touched = true; choose(+b.dataset.i); });
-  go.onclick = () => { touched = true; book(true); };
-  $('#again').onclick = () => { touched = true; clear(); choose(null); $('.donev').hidden = true; $('.pickv').hidden = false; slots[0].focus(); $('#live').textContent = s.hint; };
-  window.getState = () => ({ pick, done: !$('.donev').hidden });
-  const st = window.carry && window.carry.state;
-  if (st) { touched = true; if (st.pick !== null) { choose(st.pick); if (st.done) book(false); } }
-  else if (matchMedia('(prefers-reduced-motion:reduce)').matches) { choose(3); book(false); }
-  else new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
-    const step = (t, f) => setTimeout(() => touched || f(), t);
-    step(900, () => choose(3)); step(1900, () => go.classList.add('press')); setTimeout(() => go.classList.remove('press'), 2100); step(2100, () => book(false));
-  }, { threshold: .35 }).observe($('.dev'));
+  const T = JSON.parse(document.getElementById('data').textContent), $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, rtl = document.dir === 'rtl', c = window.carry && window.carry.state;
 
-  // The opening panels widen under the pointer or keyboard focus.
-  const reel = [...document.querySelectorAll('.reel li')];
-  reel.forEach(li => ['pointerenter', 'focusin'].forEach(n => li.addEventListener(n, () => reel.forEach(x => x.classList.toggle('on', x === li)))));
-  // Project panels stack while scrolling, so bring one forward when the keyboard reaches it.
-  const pans = [...document.querySelectorAll('.pan')], box = $('.pans');
-  pans.forEach((p, i) => p.addEventListener('focusin', e => { if (getComputedStyle(p).position === 'sticky' && e.target.matches(':focus-visible')) scrollTo({ top: box.getBoundingClientRect().top + scrollY + i * p.offsetHeight, behavior: 'instant' }); }));
+  // ---- the seam: one object, two views ----
+  const hero = $('.hero'), rng = $('#seam'), biz = $('.biz'), tagBox = $('.tags'), seamEl = $('.seam'), beam = $('.beam'), btns = $$('.seg3 button'), scenes = btns.map(b => b.dataset.s);
+  const rest = innerWidth < 1000 ? 43 : 50; let hp = 0, at = rest, goal = rest, v = 0, raf = 0, scene = scenes[0], drag = null, touched = !!c, swapping = 0;
+  // Written straight to the four moving elements, so nothing else on the page is recalculated while dragging.
+  let W = 0, H = 0, lean = 0, hy = 0, gl = null;
+  const paint = () => { const x = at / 100 * W, a = x - lean / 2, b = x + lean / 2, q = rtl ? `polygon(${W - a}px 0,-30% 0,-30% 100%,${W - b}px 100%)` : `polygon(${a}px 0,130% 0,130% 100%,${b}px 100%)`;
+    biz.style.clipPath = tagBox.style.clipPath = q; const sx = x + lean * (hy / H - .5), px = rtl ? W - sx : sx; seamEl.style.transform = rng.style.transform = `translate(${px}px,${hy}px)`; beam.style.transform = `translateX(${rtl ? W - x : x}px) skewX(${(rtl ? -1 : 1) * Math.atan(lean / H)}rad)`; if (gl) gl.seam({ x, lean, rtl }); tilt(); };
+  const tilt = () => { if (scene !== 'day' || calm) return; const ry = (at - 50) * (rtl ? .35 : -.35) + hp * 16; $$('.day').forEach(d => d.style.transform = `perspective(900px) rotateX(${6 + hp * 16}deg) rotateY(${ry}deg)`); if (hp !== tilt.p) { tilt.p = hp; $$('.day li').forEach(l => l.style.transform = `translateZ(${10 + hp * (l.classList.contains('mine') ? 90 : 26)}px)`); } };
+  const measure = () => { W = hero.clientWidth; H = hero.clientHeight; const cs = getComputedStyle(hero); lean = Math.max(110, Math.min(240, innerHeight * .24)); hy = H - $('.ctl').offsetHeight - (W < 1000 ? 26 : 96); hero.classList.add('js'); paint(); };
+  const say = () => { rng.value = goal; rng.setAttribute('aria-valuetext', `${Math.round(goal)}%`); };
+  // A light spring, so the edge can be caught and redirected at any moment.
+  const run = () => { raf = 0; v = (v + (goal - at) * .055) * .76; at += v; if (Math.abs(goal - at) < .05 && Math.abs(v) < .05) { at = goal; v = 0; paint(); return; } paint(); raf = requestAnimationFrame(run); };
+  const to = (g, now) => { goal = g; if (now || calm) { at = g; v = 0; cancelAnimationFrame(raf); raf = 0; paint(); } else if (!raf) raf = requestAnimationFrame(run); if (g >= 0 && g <= 100) say(); };
+  const lim = n => Math.max(4, Math.min(96, n));
+  hero.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.ctl')) return; touched = true; drag = { x: e.clientX, y: e.clientY, from: at, on: e.pointerType === 'mouse' }; if (drag.on) hero.setPointerCapture(e.pointerId); hero.classList.toggle('hold', drag.on); });
+  hero.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (!drag.on) { if (Math.abs(dx) < 6) return; drag.on = true; drag.x = e.clientX; hero.setPointerCapture(e.pointerId); hero.classList.add('hold'); return; } to(lim(drag.from + (e.clientX - drag.x) * (rtl ? -1 : 1) / hero.clientWidth * 100), true); });
+  ['pointerup', 'pointercancel'].forEach(n => hero.addEventListener(n, () => { drag = null; hero.classList.remove('hold'); }));
+  rng.addEventListener('input', () => { touched = true; to(+rng.value); });
+  // Changing the example: the edge sweeps across, the picture changes behind it, and it comes back.
+  const show = k => { scene = k; $$('.sc,.tg,.th').forEach(s => s.classList.toggle('on', s.dataset.s === k)); if (gl) gl.show(k); paint(); };
+  const pick = k => { const b = btns.find(x => x.dataset.s === k), n = ++swapping; btns.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#dm').href = b.dataset.href;
+    if (calm) return show(k); const back = lim(goal > 100 ? rest : goal); to(135); setTimeout(() => { if (n !== swapping) return; show(k); at = -35; v = 0; to(back < 12 || back > 88 ? rest : back); }, 360); };
+  btns.forEach(b => b.onclick = () => { touched = true; if (b.dataset.s !== scene) pick(b.dataset.s); });
+  new ResizeObserver(measure).observe(hero); measure();
+  if (c) { if (c.scene !== scene) { show(c.scene); btns.forEach(x => x.setAttribute('aria-pressed', x.dataset.s === c.scene)); $('#dm').href = btns.find(x => x.dataset.s === c.scene).dataset.href; } to(c.at, true); }
+  else if (!calm) setTimeout(() => { if (!touched) { to(64); setTimeout(() => touched || to(rest), 620); } }, 1500); // shows once that the edge moves
 
-  const f = $('#form');
+  // ---- live 3D and scroll motion, loaded after the page is usable ----
+  if (!calm) { const base = document.currentScript.src, at3 = f => new URL(T[f], base).href, later = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300);
+    const begin = () => later(async () => {
+      import(at3('scroll')).then(m => m.scroll(p => { hp = p; if (gl) gl.progress(p); tilt(); })).catch(() => document.documentElement.classList.remove('motion'));
+      if (navigator.connection && navigator.connection.saveData) return;
+      try { const m = await import(at3('scene')), tags = {}; $$('.tg').forEach(t => tags[t.dataset.s] = [...t.children]); const g = await m.start({ hero, canvas: $('.gl'), obj: $('.cust .obj'), tags, root: document.body.dataset.root, lite: innerWidth < 700 }); gl = g; paint(); g.progress(hp); await g.show(scene); } catch (e) { console.warn('3D off, pictures stay:', e); } });
+    document.readyState === 'complete' ? begin() : addEventListener('load', begin); }
+
+  // ---- blades: the one being looked at opens wider ----
+  const bl = $$('.blades li'); bl.forEach(li => { ['pointerenter', 'focusin'].forEach(n => li.addEventListener(n, () => bl.forEach(x => x.classList.toggle('on', x === li)))); li.addEventListener('pointerleave', () => li.classList.remove('on')); });
+
+  // ---- what keeps going wrong ----
+  const f = $('#form'), boxes = $$('.picks input'), jump = $('#jump'), fixes = $$('#fix li'); let near = false;
+  const N = n => n.toLocaleString(rtl ? 'ar-EG' : 'en');
+  const sync = quiet => { const on = boxes.filter(b => b.checked), need = new Set(on.map(b => b.dataset.f)); $('#none').hidden = on.length > 0;
+    fixes.forEach(li => { const show = need.has(li.dataset.f); if (show && li.hidden && !quiet) li.classList.add('new'); if (!show) li.classList.remove('new'); li.hidden = !show; });
+    jump.hidden = !on.length || near; jump.firstElementChild.textContent = N(on.length); };
+  if (c) c.picks.forEach(i => boxes[i].checked = true); boxes.forEach(b => b.onchange = () => sync()); sync(true);
+  new IntersectionObserver(e => { near = e[0].isIntersecting; sync(true); }, { rootMargin: '0px 0px -25% 0px' }).observe(f);
+  window.getState = () => ({ scene, at: Math.round(lim(goal)), picks: boxes.flatMap((b, i) => b.checked ? [i] : []) });
+  f.biz.addEventListener('input', () => { if (f.biz.value.trim()) { $('#err').hidden = true; f.biz.removeAttribute('aria-invalid'); } });
   f.onsubmit = e => {
     e.preventDefault(); const biz = f.biz.value.trim(), bad = !biz;
     $('#err').hidden = !bad; f.biz.setAttribute('aria-invalid', bad); if (bad) return f.biz.focus();
-    const more = f.more.value.trim();
-    const text = [wa.hi, `${wa.biz}: ${biz}`, `${wa.need}: ${wa.needs[+f.need.value]}`, more && `${wa.more}: ${more}`, wa.end].filter(Boolean).join('\n');
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    const on = boxes.filter(b => b.checked), need = [...new Set(on.map(b => b.dataset.f))].map(k => T.fix[k]).join('، ') || T.fix.none, more = f.more.value.trim(), w = T.wa;
+    const text = [w.hi, `${w.biz}: ${biz}`, `${w.need}: ${need}`, on.length && `المشاكل:\n${on.map(b => '- ' + T.needs[b.value]).join('\n')}`, more && `${w.more}: ${more}`, w.end].filter(Boolean).join('\n');
+    const url = `https://wa.me/${T.phone}?text=${encodeURIComponent(text)}`;
     $('#sent a').href = url; $('#sent').hidden = false; window.open(url, '_blank', 'noopener');
   };
 })();

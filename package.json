@@ -1,0 +1,15 @@
+{
+  "name": "velora-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild src/motion/scene.mjs src/motion/scroll.mjs --bundle --minify --format=esm --target=es2022 --outdir=static --out-extension:.js=.js --legal-comments=none",
+    "build": "npm run bundle && node src/build.mjs",
+    "preview": "node serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

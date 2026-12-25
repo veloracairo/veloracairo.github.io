@@ -1,0 +1,8 @@
+// Text for the installed app: tabs, install steps, offline page, update notice and manifest.
+export const app={
+en:{tabsL:'App',tabs:['Home','Work','Start'],manifest:{name:'Velora, websites and apps'},js:{off:'You’re offline. Pages you’ve opened still work.',upd:'A new version of this site is ready.',updBtn:'Update'},
+ how:{h:'Add Velora to your home screen',ios:[['share','Tap Share in your browser’s toolbar'],['add','Choose Add to Home Screen, then Add'],['home','Open Velora from its new icon']],other:[['dots','Open your browser’s menu'],['add','Choose Install app or Add to Home screen'],['home','Open Velora from its new icon']],ok:'Got it'},
+ offline:{title:'Offline | Velora',h:'You’re offline',p:'This page hasn’t been opened on this device before, so there’s no saved copy. Reconnect and try again, or go back to the home page.',again:'Try again',home:'Go to the home page'}},
+ar:{tabsL:'التطبيق',tabs:['الرئيسية','أعمالنا','ابدأ'],manifest:{name:'ڤيلورا، مواقع وتطبيقات'},js:{off:'أنت غير متصل بالإنترنت. الصفحات التي فتحتها ما زالت تعمل.',upd:'توجد نسخة جديدة من الموقع.',updBtn:'تحديث'},
+ how:{h:'أضف ڤيلورا إلى الشاشة الرئيسية',ios:[['share','اضغط على زر المشاركة في شريط المتصفح'],['add','اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»'],['home','افتح ڤيلورا من أيقونتها الجديدة']],other:[['dots','افتح قائمة المتصفح'],['add','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'],['home','افتح ڤيلورا من أيقونتها الجديدة']],ok:'حسناً'},
+ offline:{title:'بدون إنترنت | ڤيلورا',h:'أنت غير متصل بالإنترنت',p:'لم تُفتح هذه الصفحة على جهازك من قبل، فلا توجد نسخة محفوظة منها. اتصل بالإنترنت وحاول مرة أخرى، أو عد إلى الصفحة الرئيسية.',again:'حاول مرة أخرى',home:'الذهاب إلى الصفحة الرئيسية'}}};

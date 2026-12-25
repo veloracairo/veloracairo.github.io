@@ -1,0 +1,90 @@
+{
+ "id": "/",
+ "name": "ڤيلورا، مواقع وتطبيقات",
+ "short_name": "ڤيلورا",
+ "description": "ڤيلورا تصمم وتبني المواقع والمتاجر الإلكترونية وأنظمة الحجز والإدارة للشركات والمحلات في القاهرة. شاهد أعمالنا وابدأ معنا على واتساب.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/ar/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#06262d",
+ "theme_color": "#06262d",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/app/mono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "monochrome"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/app/shot-phone-ar.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "ڤيلورا، مواقع وتطبيقات"
+  },
+  {
+   "src": "/app/shot-wide-ar.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "ڤيلورا، مواقع وتطبيقات"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ابدأ",
+   "url": "/ar/#start",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "أعمالنا",
+   "url": "/ar/#work",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

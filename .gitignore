@@ -1,3 +1,5 @@
-node_modules/
-.playwright-cli/
+*.local
+.desk*
 .env
+.playwright-cli/
+node_modules/

@@ -10,7 +10,7 @@ export const wa = {
 };
 export const en = {
   lang:'en',dir:'ltr',pre:'',brand:'Velora',other:'العربية',otherLang:'ar',otherLabel:'اقرأ الموقع بالعربية',
-  skip:'Skip to content',navLabel:'Main',nav:[['work','Work'],['services','Services'],['process','Process'],['contact','Contact']],
+  skip:'Skip to content',navLabel:'Main',nav:[['work','Work'],['start','What you need'],['process','How it works'],['contact','Contact']],
   chat:'Chat on WhatsApp',chatShort:'WhatsApp',newTab:'opens WhatsApp',
   home:{title:'Velora | Website and app design in Cairo',desc:'Velora designs and builds websites, online stores, booking apps and management systems for businesses in Cairo. See the work and start on WhatsApp.'},
   h1:['The website your customers see.','The app your business runs on.'],
@@ -44,7 +44,7 @@ export const en = {
 };
 export const ar = {
   lang:'ar',dir:'rtl',pre:'ar/',brand:'ڤيلورا',other:'English',otherLang:'en',otherLabel:'Read this site in English',
-  skip:'انتقل إلى المحتوى',navLabel:'القائمة الرئيسية',nav:[['work','أعمالنا'],['services','خدماتنا'],['process','طريقة العمل'],['contact','تواصل معنا']],
+  skip:'انتقل إلى المحتوى',navLabel:'القائمة الرئيسية',nav:[['work','أعمالنا'],['start','ما تحتاجه'],['process','طريقة العمل'],['contact','تواصل معنا']],
   chat:'راسلنا على واتساب',chatShort:'واتساب',newTab:'يفتح واتساب',
   home:{title:'ڤيلورا | تصميم المواقع والتطبيقات في القاهرة',desc:'ڤيلورا تصمم وتبني المواقع والمتاجر الإلكترونية وأنظمة الحجز والإدارة للشركات والمحلات في القاهرة. شاهد أعمالنا وابدأ معنا على واتساب.'},
   h1:['موقع يراه عملاؤك.','وتطبيق يدير عملك.'],

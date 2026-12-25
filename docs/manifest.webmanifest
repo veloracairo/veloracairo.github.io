@@ -1,0 +1,90 @@
+{
+ "id": "/",
+ "name": "Velora, websites and apps",
+ "short_name": "Velora",
+ "description": "Velora designs and builds websites, online stores, booking apps and management systems for businesses in Cairo. See the work and start on WhatsApp.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#06262d",
+ "theme_color": "#06262d",
+ "categories": [
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/app/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/app/mono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "monochrome"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/app/shot-phone-en.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Velora, websites and apps"
+  },
+  {
+   "src": "/app/shot-wide-en.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Velora, websites and apps"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Start",
+   "url": "/#start",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Work",
+   "url": "/#work",
+   "icons": [
+    {
+     "src": "/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
