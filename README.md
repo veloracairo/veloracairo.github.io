@@ -1,6 +1,6 @@
 # Velora website
 
-English at `/`, Arabic at `/ar/`. Pages: home, Egyptian Abayas project, three working demos, privacy, offline. It installs on a phone like an app. The pages are plain HTML, CSS and JavaScript; the live 3D opening (three.js) and scroll motion (GSAP) are bundled from `src/motion`.
+Arabic at `/` (the default), English at `/en/`. Old `/ar/` links forward to the Arabic page. Pages: home, Egyptian Abayas project, three working demos, privacy, offline. It installs on a phone like an app. The pages are plain HTML, CSS and JavaScript; the live 3D opening (three.js) and scroll motion (GSAP) are bundled from `src/motion`.
 
 First time on a computer: install Node, then run `npm install` in this folder.
 

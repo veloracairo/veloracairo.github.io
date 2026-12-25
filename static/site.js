@@ -7,7 +7,7 @@
   document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', e => {
     const fields = {}; document.querySelectorAll('input[id],select[id],textarea[id]').forEach(f => { if (f.type !== 'range') fields[f.id] = f.value; });
     const max = root.scrollHeight - innerHeight;
-    try { localStorage.setItem('velora-lang', a.dataset.lang); sessionStorage.setItem(key, JSON.stringify({ page, fields, at: max > 0 ? scrollY / max : 0, state: window.getState ? window.getState() : null })); } catch (err) {}
+    try { localStorage.setItem('velora-language', a.dataset.lang); sessionStorage.setItem(key, JSON.stringify({ page, fields, at: max > 0 ? scrollY / max : 0, state: window.getState ? window.getState() : null })); } catch (err) {}
     if (location.hash || location.search) { e.preventDefault(); location.href = a.href; }
   }));
   addEventListener('load', () => { const c = window.carry; if (!c) return; for (const id in c.fields) { const f = document.getElementById(id); if (f) f.value = c.fields[id]; } scrollTo({ top: c.at * (root.scrollHeight - innerHeight), behavior: 'instant' }); });

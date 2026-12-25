@@ -1,11 +1,11 @@
 {
  "id": "/",
- "name": "ڤيلورا، مواقع وتطبيقات",
- "short_name": "ڤيلورا",
- "description": "ڤيلورا تصمم وتبني المواقع والمتاجر الإلكترونية وأنظمة الحجز والإدارة للشركات والمحلات في القاهرة. شاهد أعمالنا وابدأ معنا على واتساب.",
- "lang": "ar",
- "dir": "rtl",
- "start_url": "/ar/",
+ "name": "Velora, websites and apps",
+ "short_name": "Velora",
+ "description": "Velora designs and builds websites, online stores, booking apps and management systems for businesses in Cairo. See the work and start on WhatsApp.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "/en/",
  "scope": "/",
  "display": "standalone",
  "orientation": "any",
@@ -49,24 +49,24 @@
  ],
  "screenshots": [
   {
-   "src": "/app/shot-phone-ar.png",
+   "src": "/app/shot-phone-en.png",
    "sizes": "780x1688",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "ڤيلورا، مواقع وتطبيقات"
+   "label": "Velora, websites and apps"
   },
   {
-   "src": "/app/shot-wide-ar.png",
+   "src": "/app/shot-wide-en.png",
    "sizes": "1280x800",
    "type": "image/png",
    "form_factor": "wide",
-   "label": "ڤيلورا، مواقع وتطبيقات"
+   "label": "Velora, websites and apps"
   }
  ],
  "shortcuts": [
   {
-   "name": "ابدأ",
-   "url": "/ar/#start",
+   "name": "Start",
+   "url": "/en/#start",
    "icons": [
     {
      "src": "/app/icon-192.png",
@@ -76,8 +76,8 @@
    ]
   },
   {
-   "name": "أعمالنا",
-   "url": "/ar/#work",
+   "name": "Work",
+   "url": "/en/#work",
    "icons": [
     {
      "src": "/app/icon-192.png",
