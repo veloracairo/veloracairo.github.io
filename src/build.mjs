@@ -14,7 +14,8 @@ const ln=d=>`<path d="${d}"/>`,svg=(k,d)=>`<svg class="${k}" viewBox="0 0 24 24"
 const icon={chat:svg('ic',ln('M4 5.5h16v11H10l-4.5 3.5v-3.5H4z')),home:svg('ic',ln('M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z')),work:svg('ic',ln('M4 4.5h5l3 15H7zM15 4.5h5l-3 15h-2.6')),add:svg('ic',ln('M12 5v14M5 12h14')),share:svg('ic',ln('M12 15V3.5M8 7l4-3.5L16 7M7 10.5H5.5v10h13v-10H17')),dots:svg('ic',ln('M12 5.5v.01M12 12v.01M12 18.5v.01')),down:svg('down',ln('M6 9.5l6 6 6-6')),tick:svg('tick','<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>'+ln('M7 12.4l3.6 3.6L17 8.6'))};
 const ext=t=>`<span class="vh"> (${t.newTab})</span>`;
 const PAGES=['','work/egyptian-abayas/','demos/workshop/','demos/koshary/','demos/clinic/','demos/garage/','demos/flowers/','demos/salon/','demos/abayas/','demos/shoes/','demos/clothing/','demos/pharmacy/','demos/accessories/'];
-const root=(t,p)=>'../'.repeat((t.pre+p).split('/').length-1)||'./';
+// The offline page can be shown at any address, so its links start from the top of the site.
+const root=(t,p)=>p==='offline/'?base+'/':'../'.repeat((t.pre+p).split('/').length-1)||'./';
 const alt=(t,p)=>root(t,p)+(t===ar?'en/':'')+p||'./';
 const langLink=(t,p)=>`<a class="lang" data-lang="${t.otherLang}" href="${alt(t,p)}" hreflang="${t.otherLang}" lang="${t.otherLang}" aria-label="${t.otherLabel}">${t.other}</a>`;
 
