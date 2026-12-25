@@ -4,4 +4,4 @@ export const frame=(t,img,form)=>`<main id="main" class="tri"><div class="stage"
 <div class="panel"><div class="ctop"><b>${t.name}</b><div class="views" role="group" aria-label="${t.tabsL}"><button type="button" id="tp" aria-pressed="true">${t.tabs[0]}</button><button type="button" id="td" aria-pressed="false">${t.tabs[1]}</button></div></div>
 <form id="cust" novalidate><h1>${t.h}</h1><p class="lede">${t.p}</p><div id="live" class="prog" role="status" hidden></div>${form}
 <div class="sum"><div id="sum"></div><button type="submit">${t.btn}</button></div><p id="say" role="status"></p><button type="button" id="see" class="plain" hidden></button></form>
-<section id="own" hidden aria-label="${t.tabs[1]}"><h2>${t.oh}</h2><div id="board"></div></section></div></main>`;
+<section id="own" hidden aria-label="${t.tabs[1]}"><h2>${t.oh}</h2><div id="board"></div></section>${t.by||''}</div></main>`;

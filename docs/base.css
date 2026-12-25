@@ -46,3 +46,5 @@ dialog{border:0;color:var(--ink);background:#fff;width:100%;max-width:30rem;padd
 /* Privacy page and links to it */
 .foot .logo{min-height:2.75rem}.foot>a:not(.logo){padding:.6rem 0;text-underline-offset:.35em}
 .priv{max-width:calc(44rem + 2*var(--pad));margin:auto;padding:clamp(3rem,8vw,6.5rem) var(--pad)}.priv h1{font-size:clamp(2.6rem,6vw,4.5rem)}.priv .lead{font-size:1.3rem;margin:1.2rem 0 1rem}.priv section{margin-top:2.6rem}.priv h2{font-size:1.45rem;margin-bottom:.6rem}.priv section p,.upd{color:var(--soft)}.priv .mail{display:inline-block;padding:.9rem 0;font-weight:600;text-underline-offset:.35em}.upd{margin-top:1.4rem}
+
+.by{font-size:.82rem;line-height:1.7;opacity:.85}.by a{color:inherit;text-underline-offset:.3em}.foot .by{flex-basis:100%;margin:0;max-width:none}
